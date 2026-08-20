@@ -6,7 +6,8 @@ SECRET_KEY = 'django-insecure-)r)@s^%x8c0e#jm$hfio+=#f3d%y^klw2h2=(jb%sbnb^p-r4=
 
 DEBUG = True
 
-ALLOWED_HOSTS = []
+# Railway va mahalliy hostlarga ruxsat berish
+ALLOWED_HOSTS = ['*']
 
 
 # =========================
@@ -120,10 +121,11 @@ USE_TZ = True
 
 
 # =========================
-# STATIC FILES
+# STATIC & MEDIA FILES
 # =========================
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
@@ -143,9 +145,12 @@ REST_FRAMEWORK = {
 
 
 # =========================
-# CORS
+# CORS & CSRF
 # =========================
 
-CORS_ALLOWED_ORIGINS = [
+CORS_ALLOW_ALL_ORIGINS = True
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://web-production-56c1e.up.railway.app",
     "http://localhost:5173",
 ]
